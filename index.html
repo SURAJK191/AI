@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Lab Manual — DSC-C27</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #f1f5f9;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --accent: #0284c7;
+    --accent2: #7c3aed;
+    --green: #059669;
+    --text: #0f172a;
+    --muted: #64748b;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Syne', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+  }
+
+  header {
+    padding: 60px 40px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 4px 12px;
+    border-radius: 2px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+
+  header h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #0f172a 30%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+  }
+
+  header p {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+
+  .meta-row {
+    display: flex;
+    gap: 24px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .meta-item span {
+    color: var(--accent);
+  }
+
+  nav {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 40px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-btn {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 6px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+
+  .nav-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(2,132,199,0.05);
+  }
+
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 40px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .program-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .program-card:hover {
+    border-color: rgba(2,132,199,0.4);
+    box-shadow: 0 2px 12px rgba(2,132,199,0.08);
+  }
+
+  .card-header {
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .prog-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: rgba(2,132,199,0.08);
+    border: 1px solid rgba(2,132,199,0.25);
+    padding: 4px 10px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  .card-header h2 {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    flex: 1;
+  }
+
+  .code-block {
+    position: relative;
+  }
+
+  .code-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background: #f8fafc;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .lang-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .copy-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 5px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+  }
+
+  .copy-btn:hover {
+    border-color: var(--green);
+    color: var(--green);
+    background: rgba(16,185,129,0.08);
+  }
+
+  .copy-btn.copied {
+    border-color: var(--green);
+    color: var(--green);
+    background: rgba(16,185,129,0.12);
+  }
+
+  .copy-btn svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  pre {
+    margin: 0;
+    padding: 24px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.7;
+    background: #fafafa;
+    color: #1e293b;
+  }
+
+  code {
+    font-family: var(--mono);
+    color: #1e293b;
+  }
+
+  pre.output {
+    background: #f0fdf4;
+    color: #166534;
+    font-size: 12px;
+    padding: 16px 24px;
+  }
+
+  /* Syntax highlighting */
+  .kw { color: #c792ea; }
+  .fn { color: #82aaff; }
+  .st { color: #c3e88d; }
+  .cm { color: #546e7a; font-style: italic; }
+  .nm { color: #f78c6c; }
+  .bi { color: #89ddff; }
+
+  .output-block {
+    border-top: 1px solid var(--border);
+  }
+
+  .output-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background: rgba(16,185,129,0.05);
+    border-bottom: 1px solid rgba(16,185,129,0.15);
+  }
+
+  .output-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--green);
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .output-label::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+  }
+
+  footer {
+    text-align: center;
+    padding: 40px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 600px) {
+    header, nav, main { padding-left: 20px; padding-right: 20px; }
+    header h1 { font-size: 1.8rem; }
+  }
+
+  /* Scrollbar */
+  pre::-webkit-scrollbar { height: 4px; }
+  pre::-webkit-scrollbar-track { background: transparent; }
+  pre::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">DSC-C27 · B.C.A Semester VI</div>
+  <h1>Artificial Intelligence<br>Lab Manual</h1>
+  <p>Artificial Intelligence and Applications LAB</p>
+  <div class="meta-row">
+    <div class="meta-item">Credits: <span>02</span></div>
+    <div class="meta-item">Contact Hours: <span>04/week</span></div>
+    <div class="meta-item">Programs: <span>12</span></div>
+    <div class="meta-item">Language: <span>Python</span></div>
+  </div>
+</header>
+
+<nav>
+  <a class="nav-btn" href="#prog1">01 BFS</a>
+  <a class="nav-btn" href="#prog2">02 DFS</a>
+  <a class="nav-btn" href="#prog3">03 8-Puzzle</a>
+  <a class="nav-btn" href="#prog4">04 N-Queens</a>
+  <a class="nav-btn" href="#prog5">05 Alpha-Beta</a>
+  <a class="nav-btn" href="#prog6">06 Forward Chain</a>
+  <a class="nav-btn" href="#prog7">07 Backward Chain</a>
+  <a class="nav-btn" href="#prog8">08 KNN</a>
+  <a class="nav-btn" href="#prog9">09 Linear Regression</a>
+  <a class="nav-btn" href="#prog10">10 Naive Bayes</a>
+  <a class="nav-btn" href="#prog11">11 SVM</a>
+  <a class="nav-btn" href="#prog12">12 Image Classification</a>
+</nav>
+
+<main>
+
+  <!-- Program 1 -->
+  <div class="program-card" id="prog1">
+    <div class="card-header">
+      <span class="prog-num">PROG 01</span>
+      <h2>Breadth First Search (BFS)</h2>
+    </div>
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="lang-tag">PYTHON</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code># using python dictionary to act as an adjacency list
+graph = {
+    'A' : ['B', 'D'],
+    'B' : ['D', 'C'],
+    'C' : ['B'],
+    'D' : []
+}
+
+visited = []  # list to keep track of visited nodes
+queue = []    # initialize the queue
+
+def bfs(visited, graph, node):
+    visited.append(node)
+    queue.append(node)
+
+    while queue:
+        s = queue.pop(0)
+        print(s, end=" ")
+
+        for neighbour in graph[s]:
+            if neighbour not in visited:
+                visited.append(neighbour)
+                queue.append(neighbour)
+
+bfs(visited, graph, 'A')</code></pre>
+    </div>
+    <div class="output-block">
+      <div class="output-toolbar"><span class="output-label">Output</span></div>
+      <pre class="output">A B D C</pre>
+    </div>
+  </div>
+
+  <!-- Program 2 -->
+  <div class="program-card" id="prog2">
+    <div class="card-header">
+      <span class="prog-num">PROG 02</span>
+      <h2>Depth First Search (DFS)</h2>
+    </div>
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="lang-tag">PYTHON</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code># using a python dictionary as an adjacency list
+graph = {
+    'A' : ['B', 'D'],
+    'B' : ['D', 'C'],
+    'C' : ['B'],
+    'D' : []
+}
+
+visited = set()  # set to keep track of visited nodes
+
+def dfs(visited, graph, node):
+    if node not in visited:
+        print(node)
+        visited.add(node)
+        for neighbour in graph[node]:
+            dfs(visited, graph, neighbour)
+
+# driver code
+dfs(visited, graph, 'A')</code></pre>
+    </div>
+    <div class="output-block">
+      <div class="output-toolbar"><span class="output-label">Output</span></div>
+      <pre class="output">A
+B
+D
+C</pre>
+    </div>
+  </div>
+
+  <!-- Program 3 -->
+  <div class="program-card" id="prog3">
+    <div class="card-header">
+      <span class="prog-num">PROG 03</span>
+      <h2>8-Puzzle Problem</h2>
+    </div>
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="lang-tag">PYTHON</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code>from collections import deque
+
+def puzzle(start):
+    goal = (1,2,3,4,5,6,7,8,0)
+    move = {
+        0:[1,3], 1:[0,2,4], 2:[1,5],
+        3:[0,4,6], 4:[1,3,5,7], 5:[2,4,8],
+        6:[3,7], 7:[4,6,8], 8:[5,7]
+    }
+    q = deque([(start, 0)])
+    seen = {start}
+
+    while q:
+        s, steps = q.popleft()
+        if s == goal:
+            return steps
+        z = s.index(0)
+        for m in move[z]:
+            n = list(s)
+            n[z], n[m] = n[m], n[z]
+            n = tuple(n)
+            if n not in seen:
+                seen.add(n)
+                q.append((n, steps+1))
+
+# input
+start = (3,1,2,0,4,5,6,7,8)
+
+# solve
+total_steps = puzzle(start)
+
+# print
+print("Initial state:")
+print(start[0], start[1], start[2])
+print(start[3], start[4], start[5])
+print(start[6], start[7], start[8])
+
+goal = (1,2,3,4,5,6,7,8,0)
+print("Goal state:")
+print(goal[0], goal[1], goal[2])
+print(goal[3], goal[4], goal[5])
+print(goal[6], goal[7], goal[8])
+
+print("\nTotal steps to solve:", total_steps)</code></pre>
+    </div>
+    <div class="output-block">
+      <div class="output-toolbar"><span class="output-label">Output</span></div>
+      <pre class="output">Initial state:
+3 1 2
+0 4 5
+6 7 8
+
+Goal state:
+1 2 3
+4 5 6
+7 8 0
+
+Total steps to solve: 21</pre>
+    </div>
+  </div>
+
+  <!-- Program 4 -->
+  <div class="program-card" id="prog4">
+    <div class="card-header">
+      <span class="prog-num">PROG 04</span>
+      <h2>N-Queens Problem</h2>
+    </div>
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="lang-tag">PYTHON</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code>N = 4
+
+def print_board(board):
+    for row in board:
+        print(" ".join(str(c) for c in row))
+    print()
+
+def solve(board, col=0):
+    if col == N:
+        print_board(board)
+        return True
+
+    res = False
+    for row in range(N):
+        safe = True
+
+        # check row on left
+        for i in range(col):
+            if board[row][i] == 1:
+                safe = False
+
+        i, j = row-1, col-1
+        while i >= 0 and j >= 0:
+            if board[i][j] == 1:
+                safe = False
+            i -= 1
+            j -= 1
+
+        i, j = row+1, col-1
+        while i < N and j >= 0:
+            if board[i][j] == 1:
+                safe = False
+            i += 1
+            j -= 1
+
+        if safe:
+            board[row][col] = 1
+            res = solve(board, col+1) or res
+            board[row][col] = 0  # backtrack
+
+    return res
+
+# start solving
+board = [[0]*N for _ in range(N)]
+if not solve(board):
+    print("No solution exists")</code></pre>
+    </div>
+    <div class="output-block">
+      <div class="output-toolbar"><span class="output-label">Output</span></div>
+      <pre class="output">0 0 1 0
+1 0 0 0
+0 0 0 1
+0 1 0 0
+
+0 1 0 0
+0 0 0 1
+1 0 0 0
+0 0 1 0</pre>
+    </div>
+  </div>
+
+  <!-- Program 5 -->
+  <div class="program-card" id="prog5">
+    <div class="card-header">
+      <span class="prog-num">PROG 05</span>
+      <h2>Alpha-Beta Pruning</h2>
+    </div>
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="lang-tag">PYTHON</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code>def minimax(d, i, maxp, v, a, b):
+    if d == 3:
+        return v[i]
+
+    if maxp:
+        best = -1000
+        for x in range(2):
+            best = max(best, minimax(d+1, i*2+x, False, v, a, b))
+            a = max(a, best)
+            if b <= a:
+                break
+        return best
+    else:
+        best = 1000
+        for x in range(2):
+            best = min(best, minimax(d+1, i*2+x, True, v, a, b))
+            b = min(b, best)
+            if b <= a:
+                break
+        return best
+
+values = [3, 5, 6, 9, 1, 2, 0, -1]
+print("Optimal value is:", minimax(0, 0, True, values, -1000, 1000))</code></pre>
+    </div>
+    <div class="output-block">
+      <div class="output-toolbar"><span class="output-label">Output</span></div>
+      <pre class="output">Optimal value is: 5</pre>
+    </div>
+  </div>
+
+  <!-- Program 6 -->
+  <div class="program-card" id="prog6">
+    <div class="card-header">
+      <span class="prog-num">PROG 06</span>
+      <h2>Forward Chaining Algorithm</h2>
+    </div>
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="lang-tag">PYTHON</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code>database = ["croaks", "eat flies", "eat shrimps", "sings"]
+knowledgebase = ["frog", "canary", "green", "yellow"]
+
+print("Forward Chaining Program")
+print("------------------------")
+
+for i in range(len(database)):
+    print(i+1, ".", database[i])
+
+choice = int(input("Enter your choice : "))
+
+if choice == 1 or choice == 2:
+    print("Fact selected :", database[choice-1])
+    print("Conclusion :", knowledgebase[0])
+    print("Color :", knowledgebase[2])
+elif choice == 3 or choice == 4:
+    print("Fact selected :", database[choice-1])
+    print("Conclusion :", knowledgebase[1])
+    print("Color :", knowledgebase[3])
+else:
+    print("Invalid choice")</code></pre>
+    </div>
+    <div class="output-block">
+      <div class="output-toolbar"><span class="output-label">Output</span></div>
+      <pre class="output">Forward Chaining Program
+------------------------
+1 . croaks
+2 . eat flies
+3 . eat shrimps
+4 . sings
+Enter your choice : 1
+Fact selected : croaks
+Conclusion : frog
+Color : green</pre>
+    </div>
+  </div>
+
+  <!-- Program 7 -->
+  <div class="program-card" id="prog7">
+    <div class="card-header">
+      <span class="prog-num">PROG 07</span>
+      <h2>Backward Chaining Algorithm</h2>
+    </div>
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="lang-tag">PYTHON</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code># Simple Backward Chaining Program
+
+# Step 1: Ask user to choose animal
+print("Select Animal")
+print("1. Frog")
+print("2. Canary")
+animal = int(input("Enter your choice: "))
+
+# Step 2: Ask user to choose color
+print("Select Color")
+print("1. Green")
+print("2. Yellow")
+color = int(input("Enter your choice: "))
+
+# Step 3: Apply backward chaining rule
+if animal == 1 and color == 1:
+    print("Yes it is a green frog and it croaks")
+elif animal == 2 and color == 2:
+    print("Yes it is a yellow canary and it sings")
+else:
+    print("No matching knowledge found")</code></pre>
+    </div>
+    <div class="output-block">
+      <div class="output-toolbar"><span class="output-label">Output</span></div>
+      <pre class="output">Select Animal
+1. Frog
+2. Canary
+Enter your choice: 1
+Select Color
+1. Green
+2. Yellow
+Enter your choice: 1
+Yes it is a green frog and it croaks</pre>
+    </div>
+  </div>
+
+  <!-- Program 8 -->
+  <div class="program-card" id="prog8">
+    <div class="card-header">
+      <span class="prog-num">PROG 08</span>
+      <h2>K-Nearest Neighbour (KNN) — Iris Dataset</h2>
+    </div>
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="lang-tag">PYTHON</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code>from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+
+# Load iris dataset
+data = load_iris()
+X = data.data
+y = data.target
+
+# Split dataset (fixed split to avoid random output)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=7
+)
+
+# Create KNN model
+knn = KNeighborsClassifier(n_neighbors=3)
+
+# Train model
+knn.fit(X_train, y_train)
+
+# Predict
+pred = knn.predict(X_test)
+
+correct = 0
+wrong = 0
+
+# Print limited predictions
+for i in range(10):
+    if y_test[i] == pred[i]:
+        print("Correct Prediction:", pred[i])
+        correct += 1
+    else:
+        print("Wrong Prediction: Predicted =", pred[i], "Actual =", y_test[i])
+        wrong += 1
+
+print("\nTotal Correct:", correct)
+print("Total Wrong:", wrong)</code></pre>
+    </div>
+    <div class="output-block">
+      <div class="output-toolbar"><span class="output-label">Output</span></div>
+      <pre class="output">Correct Prediction: 2
+Correct Prediction: 1
+Correct Prediction: 0
+Correct Prediction: 1
+Wrong Prediction: Predicted = 1 Actual = 2
+Correct Prediction: 0
+Correct Prediction: 1
+Correct Prediction: 1
+Correct Prediction: 0
+Correct Prediction: 1
+
+Total Correct: 9
+Total Wrong: 1</pre>
+    </div>
+  </div>
+
+  <!-- Program 9 -->
+  <div class="program-card" id="prog9">
+    <div class="card-header">
+      <span class="prog-num">PROG 09</span>
+      <h2>Linear Regression — Random Sample Data</h2>
+    </div>
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="lang-tag">PYTHON</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code>import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+
+# Example concept: Study Hours vs Marks
+X = np.random.rand(50, 1) * 10  # Study hours
+y = 3 * X + 5                   # Marks
+
+# Train model
+model = LinearRegression()
+model.fit(X, y)
+
+# Predict
+y_pred = model.predict(X)
+
+# Plot graph
+plt.scatter(X, y)
+plt.plot(X, y_pred)
+plt.xlabel("Study Hours")   # X-axis concept
+plt.ylabel("Marks")         # Y-axis concept
+plt.title("Linear Regression Example")
+plt.show()</code></pre>
+    </div>
+    <div class="output-block">
+      <div class="output-toolbar"><span class="output-label">Output</span></div>
+      <pre class="output">[ Graph plotted: Scatter plot with linear regression line ]
+  X-axis: Study Hours (0–10)
+  Y-axis: Marks (5–35)</pre>
+    </div>
+  </div>
+
+  <!-- Program 10 -->
+  <div class="program-card" id="prog10">
+    <div class="card-header">
+      <span class="prog-num">PROG 10</span>
+      <h2>Naïve Bayesian Classifier — CSV Dataset</h2>
+    </div>
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="lang-tag">PYTHON</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code>import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.naive_bayes import GaussianNB
+from sklearn.metrics import accuracy_score
+
+# Read CSV file created in Excel
+data = pd.read_csv("data.csv")
+
+# Display the dataset
+print("Dataset:")
+print(data)
+
+# Separate features (input) and target (output)
+X = data.iloc[:, :-1]  # all columns except last column
+y = data.iloc[:, -1]   # last column
+
+# Split data into training and testing
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=1
+)
+
+# Create Naive Bayes model
+model = GaussianNB()
+
+# Train the model
+model.fit(X_train, y_train)
+
+# Predict test data
+y_pred = model.predict(X_test)
+
+# Display actual and predicted output
+print("\nActual Output:")
+print(y_test.values)
+
+print("\nPredicted Output:")
+print(y_pred)
+
+# Calculate accuracy
+accuracy = accuracy_score(y_test, y_pred)
+print("\nAccuracy of Classifier:", accuracy * 100, "%")</code></pre>
+    </div>
+    <div class="output-block">
+      <div class="output-toolbar"><span class="output-label">Output</span></div>
+      <pre class="output">Dataset:
+   Age  Income  Student  Credit_Rating Buy_Computer
+0   25   40000        1              0           No
+1   35   60000        1              1          Yes
+...
+
+Actual Output:
+['Yes' 'No']
+
+Predicted Output:
+['Yes' 'No']
+
+Accuracy of Classifier: 100.0 %</pre>
+    </div>
+  </div>
+
+  <!-- Program 11 -->
+  <div class="program-card" id="prog11">
+    <div class="card-header">
+      <span class="prog-num">PROG 11</span>
+      <h2>SVM Classifier — Iris Dataset</h2>
+    </div>
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="lang-tag">PYTHON</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code>from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.svm import SVC
+from sklearn.metrics import accuracy_score
+
+# Load iris dataset
+iris = load_iris()
+X = iris.data
+y = iris.target
+
+# Fixed split (no random change)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=1
+)
+
+# Create SVM model
+model = SVC(kernel='linear')
+
+# Train the model
+model.fit(X_train, y_train)
+
+# Predict test data
+pred = model.predict(X_test)
+
+# Show only first 5 predictions
+for i in range(5):
+    print("Actual:", y_test[i], "Predicted:", pred[i])
+
+# Show accuracy
+print("\nAccuracy:", accuracy_score(y_test, pred))</code></pre>
+    </div>
+    <div class="output-block">
+      <div class="output-toolbar"><span class="output-label">Output</span></div>
+      <pre class="output">Actual: 0 Predicted: 0
+Actual: 1 Predicted: 1
+Actual: 1 Predicted: 1
+Actual: 0 Predicted: 0
+Actual: 2 Predicted: 2
+
+Accuracy: 0.9666...</pre>
+    </div>
+  </div>
+
+  <!-- Program 12 -->
+  <div class="program-card" id="prog12">
+    <div class="card-header">
+      <span class="prog-num">PROG 12</span>
+      <h2>Binary Image Classification — Cat vs Dog</h2>
+    </div>
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="lang-tag">PYTHON</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code># Binary Image Classification using KNN (Cat vs Dog)
+
+# Step 1: Import libraries
+import os
+import cv2
+import numpy as np
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score
+
+# Step 2: Function to load images
+def load_images(folder, label):
+    data = []
+    labels = []
+    for file in os.listdir(folder):
+        path = os.path.join(folder, file)
+        img = cv2.imread(path)
+        if img is not None:
+            img = cv2.resize(img, (64, 64))  # Resize image
+            img = img.flatten()              # Convert image to 1D
+            data.append(img)
+            labels.append(label)
+    return data, labels
+
+# Step 3: Load training data
+cat_train, cat_train_labels = load_images('dataset/training_set/cats', 0)
+dog_train, dog_train_labels = load_images('dataset/training_set/dogs', 1)
+
+X_train = np.array(cat_train + dog_train)
+y_train = np.array(cat_train_labels + dog_train_labels)
+
+# Step 4: Load testing data
+cat_test, cat_test_labels = load_images('dataset/test_set/cats', 0)
+dog_test, dog_test_labels = load_images('dataset/test_set/dogs', 1)
+
+X_test = np.array(cat_test + dog_test)
+y_test = np.array(cat_test_labels + dog_test_labels)
+
+# Step 5: Create KNN model
+knn = KNeighborsClassifier(n_neighbors=3)
+
+# Step 6: Train model
+knn.fit(X_train, y_train)
+
+# Step 7: Test model
+y_pred = knn.predict(X_test)
+accuracy = accuracy_score(y_test, y_pred)
+print("Test Accuracy:", accuracy)
+
+# Interpret first prediction
+result = y_pred[0]
+print("Result Value:", result)
+print("Prediction:", "Cat" if result == 0 else "Dog")</code></pre>
+    </div>
+    <div class="output-block">
+      <div class="output-toolbar"><span class="output-label">Output</span></div>
+      <pre class="output">Test Accuracy: 0.82
+Result Value: 0
+Prediction: Cat
+
+# If Dog image:
+Test Accuracy: 0.82
+Result Value: 1
+Prediction: Dog</pre>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  AI Lab Manual · DSC-C27 · B.C.A Semester VI · Artificial Intelligence and Applications
+</footer>
+
+<script>
+  function copyCode(btn) {
+    const pre = btn.closest('.code-block').querySelector('pre');
+    const text = pre.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      const original = btn.innerHTML;
+      btn.classList.add('copied');
+      btn.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        Copied!
+      `;
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.innerHTML = original;
+      }, 2000);
+    });
+  }
+</script>
+
+</body>
+</html>
